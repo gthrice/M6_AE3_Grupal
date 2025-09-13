@@ -16,14 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from Recetas_Py import views  
+from . import views  
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.inicio, name='inicio'),  # Página de inicio
-    path('recetas/', views.lista_recetas, name='lista_recetas'),  # Lista de recetas
-    path('recetas/<int:id>/', views.detalle_receta, name='detalle_receta'),  # Detalle de receta
-    path('contacto/', views.contacto, name='contacto'),  # Formulario de contacto
-    path('contacto/confirmacion/', views.confirmacion_contacto, name='confirmacion_contacto'),  # Confirmación
-    path('error/', views.pagina_error, name='pagina_error'),  # Página de error personalizada
+    path('recetas/', views.lista_recetas, name='lista_recetas'),  # Página de recetas
+    path('contacto/', views.contacto, name='contacto'),  # Página de contacto
 ]
