@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Recetas</h2>
+<ul>
+  {% for receta in recetas %}
+    <li>
+      <a href="#">{{ receta.nombre }}</a>
+      <p>{{ receta.ingredientes|truncatewords:10 }}</p>
+    </li>
+  {% empty %}
+    <li>No hay recetas disponibles.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

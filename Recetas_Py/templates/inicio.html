@@ -5,4 +5,15 @@
 {% block content %}
 <h2>Bienvenido a la App de Recetas</h2>
 <p>Explora nuestras deliciosas recetas y encuentra inspiración para tu próxima comida.</p>
+
+<ul>
+    {% for receta in recetas %}
+    <li>
+        <a href="{% url 'detalle_receta' receta.id %}">{{ receta.titulo }}</a>
+        {% if receta.imagen %}
+            <br>
+            <img src="{{ receta.imagen.url }}" alt="{{ receta.titulo }}" style="max-width:200px; max-height:200px;">
+        {% endif %}
+    </li>
+    {% endfor %}
 {% endblock %}
