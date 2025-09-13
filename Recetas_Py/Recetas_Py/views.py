@@ -2,7 +2,8 @@ from django.shortcuts import render, get_object_or_404
 from recetas.models import Receta
 
 def inicio(request):
-    return render(request, 'inicio.html')
+    ultimas_recetas = Receta.objects.order_by('-id')[:5]
+    return render(request, 'inicio.html', {'ultimas_recetas': ultimas_recetas})
 
 def lista_recetas(request):
     recetas = Receta.objects.all()

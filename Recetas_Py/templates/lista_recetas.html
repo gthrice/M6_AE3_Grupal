@@ -4,9 +4,8 @@
 <ul>
   {% for receta in recetas %}
     <li>
-      <a href="#">{{ receta.nombre }}</a>
-      <p>{{ receta.ingredientes|truncatewords:10 }}</p>
-    </li>
+      <a href="{% url 'detalle_receta' receta.id %}">{{ receta.nombre }}</a>
+          </li>
   {% empty %}
     <li>No hay recetas disponibles.</li>
   {% endfor %}

@@ -6,14 +6,16 @@
 <h2>Bienvenido a la App de Recetas</h2>
 <p>Explora nuestras deliciosas recetas y encuentra inspiración para tu próxima comida.</p>
 
+<h3>Últimas recetas</h3>
 <ul>
-    {% for receta in recetas %}
+  {% for receta in ultimas_recetas %}
     <li>
-        <a href="{% url 'detalle_receta' receta.id %}">{{ receta.titulo }}</a>
-        {% if receta.imagen %}
-            <br>
-            <img src="{{ receta.imagen.url }}" alt="{{ receta.titulo }}" style="max-width:200px; max-height:200px;">
-        {% endif %}
+      <strong>{{ receta.nombre }}</strong><br>
+      {{ receta.descripcion|truncatewords:20 }}<br>
+      <a href="{% url 'detalle_receta' receta.id %}">Ver detalles</a>
     </li>
-    {% endfor %}
+  {% empty %}
+    <li>No hay recetas disponibles.</li>
+  {% endfor %}
+</ul>
 {% endblock %}

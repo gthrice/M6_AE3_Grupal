@@ -2,6 +2,7 @@ from django.shortcuts import render, get_object_or_404
 from .models import Receta
 
 def inicio(request):
+    ultimas_recetas = Receta.objects.order_by('-id')[:5]
     return render(request, 'inicio.html')
 
 def lista_recetas(request):
