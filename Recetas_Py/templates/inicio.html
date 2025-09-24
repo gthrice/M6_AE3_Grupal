@@ -10,9 +10,9 @@
 <ul>
   {% for receta in ultimas_recetas %}
     <li>
-      <strong>{{ receta.nombre }}</strong><br>
-      {{ receta.descripcion|truncatewords:20 }}<br>
-      <a href="{% url 'detalle_receta' receta.id %}">Ver detalles</a>
+      <strong style="padding-bottom: 10px;">{{ receta.nombre }}</strong>
+      <br style="padding-bottom: 10px; " /><em>{{ receta.descripcion|truncatewords:20 }}</em> <br />
+      <a style="padding-left: 10px; padding-right: 20px; background-color: #f8f8f8; border: 1px solid #ccc; border-radius: 5px; text-decoration: none;" href="{% url 'detalle_receta' receta.id %}">Ver detalles</a>
     </li>
   {% empty %}
     <li>No hay recetas disponibles.</li>

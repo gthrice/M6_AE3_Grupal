@@ -3,9 +3,11 @@
 <h2>Recetas</h2>
 <ul>
   {% for receta in recetas %}
+  <div  style="margin-bottom: 10px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);">
     <li>
       <a href="{% url 'detalle_receta' receta.id %}">{{ receta.nombre }}</a>
-          </li>
+    </li>
+  </div>
   {% empty %}
     <li>No hay recetas disponibles.</li>
   {% endfor %}

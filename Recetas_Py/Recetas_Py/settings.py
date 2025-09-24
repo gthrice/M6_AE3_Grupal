@@ -37,7 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'recetas',  # Nuestra aplicación de recetas
+    'recetas',  # Nuestra aplicación de recetas :)
 ]
 
 MIDDLEWARE = [
